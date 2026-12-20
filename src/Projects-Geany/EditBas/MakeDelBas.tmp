@@ -1,0 +1,31 @@
+# MakeDelBas.tmp - Makefile (template) for MakeDelBas.
+$(error out-of-date)
+#	4/20/25.	wmk.
+#
+# This makefile is edited by DoSed.sh with  Module1 substituted
+# throughout. CenterUnitHstead3 will be the name of a .bas source file with no
+# filename extension; Module1 will be the complete name of an XBA file with
+# the .xba filename extension.
+#
+# Modification History.
+# ---------------------
+# 6/1/25.	wmk.	LOGMSG,s added for *make tracking.
+# 4/20/25.	wmk.	original makefile; edited for BankActivity.
+
+AWK = mawk
+.PHONY : Always JustDoIt
+
+fsuffx = Bas.txt
+projpath = $(libbase)/src/Projects-Geany/EditBas
+
+# <filepath>/<xbafile>Bas.txt
+#=======================================================
+Always : JustDoIt
+	~/sysprocs/LOGMSG " Starting MakeDelBas  # <basname>  <xbafile>."
+	cd $(projpath)
+	sed  -i '/^<basname>$$/d' $(pathbase)/Basic/<xbafile>/<xbafile>$(fsuffx)
+	echo "  <basname> removed from <xbafile>$(fsuffx)."
+	~/sysprocs/LOGMSG " MakeDelBas  # <basname>  <xbafile>  finished."
+
+#=======================================================
+JustDoIt: ;

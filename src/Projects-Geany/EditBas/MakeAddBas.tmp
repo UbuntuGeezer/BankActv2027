@@ -1,0 +1,36 @@
+# MakeAddBas.tmp - Makefile (template) for MakeAddBas.
+$(error out-of-date)
+#	6/1/25.	wmk.
+#
+# This makefile is edited by DoSed.sh with CenterUnitHstead3 Module1 substituted
+# throughout. CenterUnitHstead3 will be the name of a .bas source file with no
+# filename extension; Module1 will be the complete name of an XBA file with
+# the .xba filename extension.
+#
+# Modification History.
+# ---------------------
+# 6/1/26.	wmk.	updated.
+# 4/20/25.	wmk.	original makefile; edited for BankActivity.
+
+AWK = mawk
+.PHONY : Always JustDoIt
+
+fsuffx = Bas.txt
+projpath = $(libbase)/src/Projects-Geany/EditBas
+
+# <filepath>/<xbafile>Bas.txt
+#=======================================================
+Always : JustDoIt
+	~/sysprocs/LOGMSG " Starting EditBas/MakeAddBas  # <basname> <xbafile>."
+	cd $(projpath)
+	printf '%s\n' "<basname>" > $$TEMP_PATH/basname.txt
+	if [ -z "<where>" ];then\
+	 mawk 'END{print "<basname>"}{print}' $(libbase)/src/Basic/<xbafile>/<xbafile>$(fsuffx);\
+	else \
+	 mawk '/<where>/{print "<basname>"}{print}' $(libbase)/src/Basic/<xbafile>/<xbafile>$(fsuffx) \
+	  > $$TEMP_PATH/<xbafile>$(fsuffx);cp -pv $$TEMP_PATH/<xbafile>$(fsuffx) \
+	  $(libbase)/src/Basic/<xbafile>/<xbafile>$(fsuffx);fi
+	~/sysprocs/LOGMSG " EditBas/MakeAddBas  # <basname> <xbafile>  finished."
+
+#=======================================================
+JustDoIt: ;

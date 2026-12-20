@@ -1,0 +1,24 @@
+baslist =   Module2Hdr.bas  Main.bas  CellAdd.bas\
+  CellColor.bas  CellMovementDemo.bas  CellStyle.bas\
+  ColIns.bas  ColorBValue.bas  CurrSel.bas\
+  GetBankItemCnt.bas  ImportAmex.bas  ImportAmex0.bas\
+  ImportAmex1.bas  ImportBOA.bas  ImportCB.bas\
+  ImportCB1.bas  ImportCB2.bas  ImportChase.bas\
+  ImportFB.bas  ImportFB1.bas  ImportFB2.bas\
+  ImportSW.bas  ImportWF.bas  ImportWF2.bas\
+  InsRow.bas  MoveToSheet.bas  MyRGB.bas\
+  RectVals.bas  RowColEx.bas  RunCOADlg.bas\
+  SelectActiveRows.bas  SetAmexAccts.bas  SetAmexAccts2.bas\
+  SetAmexAccts2.bas  SetBOAAccounts.bas  SetCBRefWidth.bas\
+  SetCellColor.bas  SetFBAccounts.bas  SetFBAccts2.bas\
+  SetSWAccounts.bas  SetWFAccounts.bas  SetWFAcctWidth.bas\
+  SetWFColHeadings.bas  SetWFDescWidth.bas  SetWFRefWidth.bas\
+  SetWFValsWidth.bas  SheetExists.bas  SheetName.bas\
+  SheetPos.bas  TestCellPassing.bas  TransposeFB.bas\
+  WFPrepImport.bas  fCheckCOAVersion.bas  fCheckCOAVersion.bas\
+  fCheckOutOfDate.bas  fCredValsM.bas  fFixDateM.bas\
+  fIdxToCol.bas  fImportChase.bas  fImportWF.bas\
+  fInsAXCredRowM.bas  fInsCrRowM.bas  fInsCrRowM9.bas\
+  fInsCredRowM.bas  fInsFBCredRowM.bas  fInsRowM.bas\
+  fRectCValsM.bas  fRectTextM.bas  fRectValsM.bas\
+  fsGetCellName.bas

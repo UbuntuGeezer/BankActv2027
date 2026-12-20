@@ -1,0 +1,5 @@
+# sedextbas.tmp - extract .bas module from .xba file.
+#	8/13/23.	wmk.
+#	10/19/23.	wmk.	bug fix - add leading space before basmodule.
+#	10/20/23.	wmk.	bug fix - add leading backslash to "literalize" period.
+/ fGetNumFormat\.bas/,/\/\*\*\//p

@@ -1,0 +1,58 @@
+# MakeExtractBas.tmp - Makefile (template) for Personal2026 MakeExtractBas.
+#	10/23/26.	wmk.
+#
+# MakeAnySHtoSQL takes a <file base>.sh file and moves it through the
+# reverse process to de-shell it into a .sql file of straight SQL. An
+# intermediate file <file base>.sq is the SQL shell echo,s stripped out
+# of the .sh file.
+#
+# Dependencies. GetXBAModule (Modulen.bas extracted to /Import folder)	
+#		CopyXBAoverBAS
+#		 (Module1.xba copied over /Basic/Module1/Module1.xba)
+#		DoSed.sh  basmodule xbafile
+#
+# Modification History.
+# ---------------------
+# 10/23/26.	wmk.	modified for Windows 11; mawk > gawk.
+# 6/16/26.	wmk.	path corrections for local *codebase; place sed directive
+# 6/16/26.	 inline to circumvent line ending issue.
+# 1/3/26.	wmk.	updated for 2026.
+# 1/1/26.	wmk.	(automated) UnKill to reinstate makefile.
+# 6/1/25.	wmk.	LOGMSG,s added for *make tracking.
+# 4/20/25.	wmk.	(automated) Modification History sorted.
+# 10/19/23.	wmk.	Accounting path adjustments; recipe adjusted for .bas file 
+# 10/19/23.	 in place of .xba file. 
+# 9/17/23.	wmk.	corrections to comments for FLsara86777 from MNcrwg44586; 
+# 9/17/23.	 dependencies documented. 
+# 8/31/23.	wmk.	modified for HPPavilion branch; *folderbase unconditional. 
+# 8/23/23.	wmk.	ver2.0 mods to use /src as parent folder. 
+# 8/22/23.	wmk.	modified for FLsara86777; *pathbase updated; *codebase used 
+# 8/22/23.	 throughout.
+# 8/13/23.	wmk.	edited for MNcrwg44586; *pathbase unconditional; 
+# 8/13/23.	"complete" message improved.
+# 6/25/23.	wmk.	/Basic added into all target paths. 
+# 6/24/23.	wmk.	original makefile for FLsara86777; adapted from Territories. 
+# 3/8/22.	wmk.	completion message added; add conversion for &amp; to 
+# 3/8/22.	 ampersand (&).
+# 3/7/22.	wmk.	original makefile; adapted from MakeAnySHtoSQL. 
+
+AWK = gawk
+.PHONY : Always JustDoIt
+
+projpath=$(codebase)/Projects-Geany/EditBas
+
+# <filepath>/<filebase>.sql
+#=======================================================
+Always : JustDoIt
+	$$sp/LOGMSG " Starting MakeExtractBas  # fsGetCellName  Module2."
+	export awkdate=
+	export awktime=
+	 sed -n '/fsGetCellName\.bas/,/\/\*\*\//p' $(codebase)/Basic/Module2/Module2.bas \
+	  > $(codebase)/Basic/Module2/fsGetCellName.bas
+	 if ! test -s $(codebase)/Basic/Module2/fsGetCellName.bas;then \
+	  printf "%s\n" " fsGetCellName.bas extraction failed.";exit 1;fi
+	 printf "%s\n" "Basic/fsGetCellName.bas available for editing"
+	$$sp/LOGMSG " MakeExtractBas  # fsGetCellName  Module2  finished."
+
+#=======================================================
+JustDoIt: ;

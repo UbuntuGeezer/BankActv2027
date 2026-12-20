@@ -1,0 +1,73 @@
+#!/bin/bash
+echo " ** UpdateLoadSource.sh out-of-date **";exit 1
+echo " ** UpdateLoadSource.sh out-of-date **";exit 1
+# UpdateLoadSource.sh - Update Calc library load source.
+# 6/21/23.	wmk.
+#
+# Usage. bash  UpdateLoadSource.sh  <libname>
+#
+#	<libname> = library name (e.g. Territories)
+#
+# Entry. Libraries-Project/<libname>/Release = update for library
+#
+# Exit. Libraries-Project/<libname> = updated with newer files from
+#	<libname>/Release (cp -uv utility)
+#
+# Modification History.
+# ---------------------
+# 6/21/23.	wmk.	original shell (template)
+#
+# Notes. 
+#
+# P1=<libname>
+#
+P1=$1
+if [ -z "$P1" ];then
+ echo "UpdateLoadSource <libname> missing parameter(s) - abandoned."
+ read -p"Enter ctrl-c to remain in Terminal: "
+ exit 1
+fi
+if [ -z "$folderbase" ];then
+ if [ "$USER" == "ubuntu" ]; then
+  export folderbase=/media/ubuntu/Windows/Users/Bill
+ else
+  export folderbase=$HOME
+ fi
+fi
+if [ -z "$pathbase" ];then
+ export pathbase=$folderbase/GitHub/Libraries-Project/Territories
+fi
+if [ -z "$codebase" ];then
+ export codebase=$pathbase
+fi
+if [ -z "$system_log" ]; then
+  system_log=$folderbase/ubuntu/SystemLog.txt
+  ~/sysprocs/LOGMSG "  UpdateLoadSource - initiated from Make"
+  echo "  UpdateLoadSource - initiated from Make"
+else
+  ~/sysprocs/LOGMSG "  UpdateLoadSource - initiated from Terminal"
+  echo "  UpdateLoadSource - initiated from Terminal"
+fi 
+TEMP_PATH=$HOME/temp
+#	Environment vars:
+if [ -z "$TODAY" ];then
+ . ~/GitHub/TerritoriesCB/Procs-Dev/SetToday.sh
+#TODAY=2022-04-22
+fi
+#procbodyhere
+pushd ./ > /dev/null
+echo " ** You are about to overwrite the running source for $P1..."
+read -p " Do you wish to continue (y/n)? "
+yn=${REPLY^^}
+if [ "$yn" != "Y" ];then
+ echo "UpdateLoadSource terminated by user; $P1 unchanged."
+ read -p "Enter ctrl-c to remain in Terminal: "
+ exit 1
+fi
+cd $pathbase/Release
+cp -uv * $pathbase
+popd > /dev/null
+#endprocbody
+echo "  UpdateLoadSource complete."
+~/sysprocs/LOGMSG "  UpdateLoadSource complete."
+# end UpdateLoadSource.sh

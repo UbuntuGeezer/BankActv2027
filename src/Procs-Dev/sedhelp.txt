@@ -1,0 +1,5 @@
+# sedhelp.txt - insert lines for -h option support.
+6a#	-h = only display <filename> shell help
+/-----/a# 5/20/25.	wmk.	-h option support.
+s?P1=<?P1=-h|<?1
+s?.sh <?.sh -h|<?g

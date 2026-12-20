@@ -1,0 +1,43 @@
+# MakeReplaceBas.tmp - Makefile (template) for MakeReplaceBas.
+$(error out-of-date)
+#	6/1/25.	wmk.
+#
+# This makefile is edited by DoSed.sh with fsGetCellName Module2 substituted
+# throughout. fsGetCellName will be the name of a .bas source file with no
+# filename extension; Module2 will be the complete name of an XBA file with
+# the .xba filename extension.
+#
+# Modification History.
+# ---------------------
+# 6/1/25.	wmk.	LOGMSG,s added for *make tracking.
+# 4/20/25.	wmk.	original.
+
+AWK = mawk
+.PHONY : Always JustDoIt
+
+# <filepath>/<filebase>.sql
+#=======================================================
+Always : JustDoIt
+	~/sysprocs/LOGMSG " Starting EditBas/MakeReplaceBas  # fsGetCellName Module2."
+	cp $(libbase)/src/Basic/Module2/fsGetCellName.bas $$TEMP_PATH/scratch.bas
+	sed -i "s?\&?\&amp\;?g;s?'?\&apos\;?g;s?\"?\&quot\;?g;s?\&lt;?<?g;s?&gt;?>?g" \
+	 $(TEMP_PATH)/scratch.bas
+	# delete 1st and last lines of new .bas
+	sed -i "/\/\ fsGetCellName.bas/d;/\/\*\*\//d" $$TEMP_PATH/scratch.bas
+	cp $(libbase)/src/Module2/Module2.xba $TEMP_PATH/scratch.xba
+	sed -i "1,4d" scratch.xba
+	# find module.bas in scratch.xba file; read lines from stripped .bas file
+	mawk "/\/\/ fsGetCellName.bas/{f=1;print;while(getline < \"$$TEMP_PATH/scratch.bas\")\
+	 {print}}/\/\*\*\//{f=0}!f" $TEMP_PATH/scratch.xba > $TEMP_PATH/newModule2.xba
+	sed -i '1i newline\;' $TEMP_PATH/newModule2.xba
+	sed -i "1r ModuleHdr.xba" $TEMP_PATH/newModule2.xba
+	sed -i "1d" $TEMP_PATH/newModule2.xba
+	mv $(libbase)/src/Module2/Module2.xba $(libbase)/src/Module2/oldModule2.xba
+	mv $TEMP_PATH/newModule2 $(libbase)/src/Module2/Module2.xba
+	echo "module fsGetCellName.bas replaced into Module2..."
+	printf "%s" "use PutXBAModule.sh to copy the new Module2 over GitHub/Module2"
+	printf "%s\n" " after changes checked."
+	~/sysprocs/LOGMSG " EditBas/MakeReplaceBas  # fsGetCellName Module2  finished."
+
+#=======================================================
+JustDoIt: ;

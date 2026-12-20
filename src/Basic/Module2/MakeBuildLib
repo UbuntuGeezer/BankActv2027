@@ -1,0 +1,95 @@
+# MakeBuildLib.tmp - Makefile (template) for /..BankActv2026 MakeBuildLib.
+#	6/16/26.	wmk.
+#
+# MakeBuildLib takes the list of .bas blocks and
+# creates a <module>.xba from those blocks. 
+# The awk directives awkbaslist creates a variable declaration for 
+# *baslist within this makefile when transforming it into
+# MakeBuildLib.
+# AnySHtoSQL takes a <file base>.sh file and move it through the
+# reverse process to de-shell it into a .sql file of straight SQL. An
+# intermediate file <file base>.sq is the SQL shell echo,s stripped out
+# of the .sh file.
+#
+# Modification History.
+# ---------------------
+# 6/16/26.	wmk.	modified for BankActv2026; *pathbase, *codebase assumed set
+# 6/16/26.	 set on entry.
+# 1/3/26.	wmk.	modified for Personal2026.
+# 6/1/25.	wmk.	LOGMSG,s added.
+# 4/20/25.	wmk.	(automated) Modification History sorted.
+# 10/24/23.	wmk.	BankActivity submodule of BankActivity path adjustments. 
+# 10/19/23.	wmk.	target changed to .bas without header/postscript and without 
+# 10/19/23.	wmk.	BankActivity path adjustments. 
+# 10/19/23.	 special .xba formatting.
+# 8/31/23.	wmk.	modified for HPPavilion branch; *folderbase definition made 
+# 8/31/23.	 unconditional.
+# 8/25/23.	wmk.	JustDoIt prerequisite removed from main recipe; *codebase 
+# 8/25/23.	 corrected to point to /src. corrected to point to /src 
+# 8/22/23.	wmk.	modified for use with FLsara86777. 
+# 8/22/23.	wmk.	Module1Hdr.xba, ModuleEnd.xba from *projpath; fix 
+# 8/22/23.	 *codebase to point to MNcrwg44586; *codebase, *pathbase
+# 8/22/23.	 unconditional.
+# 8/21/23.	wmk.	<module>XbaHdr.bas > <module>XbaHdr.xba from *srcpath folder; 
+# 8/21/23.	 endscript.txt > ModuleEnd.xba. 
+# 6/26/23.	wmk.	*mawk changed to *gawk for ENDFILE directive. 
+# 6/25/23.	wmk.	original makefile; edited for FLsara86777 from Territories. 
+# 6/25/23.	wmk.	*sed improved to use x26 for & eliminating ambiguity. 
+# 6/20/23.	wmk.	paths corrected for Libraries-Project/Territories; add 
+# 6/20/23.	 terminating '/**/ go extracted file; comments tidied. 
+# 9/22/22.	wmk.	(automated) CB *codebase env var support. 
+# 9/22/22.	wmk.	(automated) *codebase env var support. 
+# 5/4/22.	wmk.	(automated) path corrections. 
+# 4/24/22.	wmk.	*pathbase* env var included. 
+# 3/8/22.	wmk.	completion message added; add conversion for &amp; to 
+# 3/8/22.	 ampersand (&). 
+# 3/7/22.	wmk.	original makefile; adapted from MakeAnySHtoSQL. 
+
+ifndef AWK
+ AWK = gawk
+endif
+
+.PHONY : Always JustDoIt
+.ONESHELL : ;
+
+ projpath = $(codebase)/Projects-Geany/EditBas
+ srcpath = $(codebase)/Basic/Module2
+ targpath = $(codebase)/Release
+
+#insertbaslist
+baslist =   Module2Hdr.bas  Main.bas  CellAdd.bas\
+  CellColor.bas  CellMovementDemo.bas  CellStyle.bas\
+  ColIns.bas  ColorBValue.bas  CurrSel.bas\
+  GetBankItemCnt.bas  ImportAmex.bas  ImportAmex0.bas\
+  ImportAmex1.bas  ImportBOA.bas  ImportCB.bas\
+  ImportCB1.bas  ImportCB2.bas  ImportChase.bas\
+  ImportFB.bas  ImportFB1.bas  ImportFB2.bas\
+  ImportSW.bas  ImportWF.bas  ImportWF2.bas\
+  InsRow.bas  MoveToSheet.bas  MyRGB.bas\
+  RectVals.bas  RowColEx.bas  RunCOADlg.bas\
+  SelectActiveRows.bas  SetAmexAccts.bas  SetAmexAccts2.bas\
+  SetAmexAccts2.bas  SetBOAAccounts.bas  SetCBRefWidth.bas\
+  SetCellColor.bas  SetFBAccounts.bas  SetFBAccts2.bas\
+  SetSWAccounts.bas  SetWFAccounts.bas  SetWFAcctWidth.bas\
+  SetWFColHeadings.bas  SetWFDescWidth.bas  SetWFRefWidth.bas\
+  SetWFValsWidth.bas  SheetExists.bas  SheetName.bas\
+  SheetPos.bas  TestCellPassing.bas  TransposeFB.bas\
+  WFPrepImport.bas  fCheckCOAVersion.bas  fCheckCOAVersion.bas\
+  fCheckOutOfDate.bas  fCredValsM.bas  fFixDateM.bas\
+  fIdxToCol.bas  fImportChase.bas  fImportWF.bas\
+  fInsAXCredRowM.bas  fInsCrRowM.bas  fInsCrRowM9.bas\
+  fInsCredRowM.bas  fInsFBCredRowM.bas  fInsRowM.bas\
+  fRectCValsM.bas  fRectTextM.bas  fRectValsM.bas\
+  fsGetCellName.bas
+
+# <filepath>/<filebase>.sql
+#=======================================================
+Always :
+	$(sp)/LOGMSG " Starting EditBas/MakeBuildLib  # $(baslist) Module2."
+	cd $(srcpath)
+	cat $(projpath)/ModuleHdr.bas $(baslist) > $(targpath)/Module2.bas
+	printf "%s\n" "Module2.bas build on src/Release"
+	$(sp)/LOGMSG " EditBas/MakeBuildLib  # $(baslist) Module2  finished."
+
+#=======================================================
+JustDoIt: ;

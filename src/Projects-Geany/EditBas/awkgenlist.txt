@@ -1,0 +1,5 @@
+BEGIN {cnt=0}
+END {ncnt=asort(baslist,srtdlist)
+ for(i=0;i<=ncnt;i++) print srtdlist[i]}
+{baslist[cnt] = substr($2,1,index($2,".")-1)
+ cnt++}

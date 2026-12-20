@@ -1,0 +1,29 @@
+# MakeDeleteXBAbas.tmp - Makefile (template) for MakeDeleteXBAbas.
+$(error out-of-date)
+#	6/1/25.	wmk.
+#
+# MakeDeleteXBAbas deletes a module from the specified .xba file.
+# the module must be bounded by '<modulename>.bas' at the beginning
+# and '/**/' at the end.
+#
+# Modification History.
+# ---------------------
+# 6/1/25.	wmk.	LOGMSG,s added for *make tracking.
+# 4/20/25.	wmk.	original makefile.
+
+AWK = mawk
+.PHONY : Always JustDoIt
+projpath = $(libbase)/src/EditBas
+
+# <filepath>/Module2.xba
+#=======================================================
+Always : JustDoIt
+	~/sysprocs/LOGMSG " Starting EditBas/MakeDeleteXBAbas  # fsGetCellName Module2."
+	sed -i '/\/\/ fsGetCellName.bas/,/\/\*\*\//d' \
+	 $(libbase)/src/Basic/Module2/Module2.xba
+	echo "fsGetCellName deleted from Module2.xba"
+	~\sysprocs/LOGMSG "  fsGetCellName deleted from Module2."
+	~/sysprocs/LOGMSG " MakeDeleteXBAbas  # fsGetCellName Module2  finished."
+
+#=======================================================
+JustDoIt: ;

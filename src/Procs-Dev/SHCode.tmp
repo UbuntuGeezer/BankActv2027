@@ -1,0 +1,67 @@
+#!/bin/bash
+# <filename>.sh - <description>.
+#	3/16/25.	wmk.
+#
+# Usage. bash  <filename>.sh -h
+#
+#	-h = only display <filename> shell help
+#
+# Entry. 
+#
+# Dependencies.
+#
+# Modification History.
+# ---------------------
+# 3/16/25.	wmk.	pushd, popd added to procbody.
+# 3/15/25.	wmk.	'Results' printf added.
+# 2/24/25.	wmk.	-h added to header model.
+# 1/24/25.	wmk.	-h option support added.
+# 10/31/24.	wmk.	(automated) echo,s to printf,s throughout.
+# 10/31/24.	wmk.	(automated) build level 4.0.10.
+# 10/31/24.	wmk.	(automated) mods for build level 4.0.10.
+# 4/30/24.	wmk.	original.
+#
+# Notes. 
+#
+# set parameters P1..Pn here..
+#
+P1=$1
+P2=$2
+if [ -z "$P1" ] || [ -z "$P2" ];then
+ printf "%s\n" "<filename> -h|<mm> <dd> missing parameter(s) - abandoned."
+ exit 1
+fi
+# -h option code
+if [ "${P1:0:1}" == "-" ];then
+ option=${P1,,}
+ if [ "$option" == "-h" ];then
+  printf "%s\n" "<filename> - <description>."
+  printf "%s\n" "<filename> -h|<mm> <dd> missing parameter(s) - abandoned."
+  printf "%s\n" ""
+  printf "%s\n" "  -h = only display <filename> shell help"
+  printf "%s\n" "  <mm> = param1 description"
+  printf "%s\n" "  <dd> = param2 description"
+  printf "%s\n" ""
+  printf "%s\n" "Results:"
+  printf "%s\n" ""
+  exit 0
+ else
+  printf "%s\n" "<filename> -h|<mm> <dd> unrecognized option '$P1' - exiting."
+  exit 1
+ fi		# have -h
+fi	# have -
+~/sysprocs/LOGMSG "  <filename> - initiated from Terminal"
+printf "%s\n" "  <filename> - initiated from Terminal"
+#	Environment vars:
+if [ -z "$TODAY" ];then
+ lclp1=$P1
+ . ~/sysprocs/SetToday.sh -v
+ P1=$lclp1
+fi
+#procbodyhere
+pushd . > /dev/null
+popd > /dev/null
+#endprocbody
+printf "%s\n" "  <filename> complete."
+~/sysprocs/LOGMSG "  <filename> complete."
+# end <filename>.sh
