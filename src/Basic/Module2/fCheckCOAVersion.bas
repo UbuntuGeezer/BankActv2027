@@ -1,7 +1,7 @@
 '// fCheckCOAVersion.bas
 '//--------------------------------------------------------------------
 '// fCheckCOAVersion - Check COA version for current build.
-'//		12/20/26.	wmk.
+'//		12/30/26.	wmk.
 '//--------------------------------------------------------------------
 
 public function fCheckCOAVersion() As Boolean
@@ -14,6 +14,8 @@ public function fCheckCOAVersion() As Boolean
 '//
 '// Modification History.
 '// ---------------------
+'//	12/26/26.	wmk.	build.2027.2.0.22.
+'//	12/26/26.	wmk.	build.2027.2.0.21.
 '// 12/20/26.	wmk.	build.2026.2.0.20.
 '// 9/4/26.		wmk.	build.2026.2.0.16.
 '// 8/17/26.	wmk.	build.2026.2.0.15.
@@ -34,7 +36,7 @@ public function fCheckCOAVersion() As Boolean
 const csCOAsheet = "Chart of Accounts"
 const COL_D = 3
 const ROW_VER = 5
-const csCOAversion = "BUILD_2026.2.0.20"
+const csCOAversion = "BUILD_2027.2.0.22"
 
 '// local variables.
 dim bVar 		as Boolean		'// returned value
@@ -75,5 +77,5 @@ ErrorHandler:
 	msgbox(" fCheckCOAVersion - unprocessed error")
 	GoTo NormalExit
 
-end function		'// end fCheckCOAVersion	12/20/26.
+end function		'// end fCheckCOAVersion	12/30/26.
 '/**/
